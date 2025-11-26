@@ -1,6 +1,16 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
+import { provideRouter } from '@angular/router';
 import { App } from './app/app';
+import { LiveCaptionComponent } from './app/components/live-caption/live-caption';
+import { importProvidersFrom } from '@angular/core';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(App, {
+  providers: [
+    importProvidersFrom(FontAwesomeModule),
+    provideRouter([
+      { path: '', component: LiveCaptionComponent },       
+      { path: '**', redirectTo: '' }                   
+    ])
+  ]
+});

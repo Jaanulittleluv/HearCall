@@ -1,0 +1,32 @@
+<div class="page-wrapper">
+
+  <div class="language">
+    <label>Select Language: &nbsp;</label>
+    <select [(ngModel)]="lang">
+      <option value="en-US">English</option>
+      <option value="ta-IN">தமிழ் (Tamil)</option>
+      <option value="si-LK">සිංහල (Sinhala)</option>
+    </select>
+  </div>
+
+  <div class="caption-box" #captionBox>
+    {{ final$ | async }}
+    <span class="interim-text">{{ interim$ | async }}</span>
+  </div>
+
+  <div class="button-group">
+    <button class="{{ (listening$ | async) ? 'stop-btn' : 'start-btn' }}" (click)="toggleListening()">
+      <fa-icon [icon]="(listening$ | async) ? faStop : faRecordVinyl" size="lg"></fa-icon>
+        {{ (listening$ | async) ? 'Stop Caption' : 'Start Caption' }}
+    </button>
+
+    <button class="clear-btn" [disabled]="!(final$ | async)" (click)="clearCaption()">
+      <fa-icon [icon]="faXmarkCircle" size="lg"></fa-icon> Clear Caption
+    </button>
+
+    <button class="clear-btn" [disabled]="!(final$ | async)" (click)="downloadPDF()">
+      <fa-icon [icon]="faFilePdf" size="lg"></fa-icon> Download PDF
+    </button>
+  </div>
+
+</div>
